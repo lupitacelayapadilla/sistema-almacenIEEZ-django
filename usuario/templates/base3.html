@@ -1,0 +1,163 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+	<meta name="description" content="Responsive Admin &amp; Dashboard Template based on Bootstrap 5">
+	<meta name="author" content="AdminKit">
+	<meta name="keywords" content="adminkit, bootstrap, bootstrap 5, admin, dashboard, template, responsive, css, sass, html, theme, front-end, ui kit, web">
+
+	<link rel="preconnect" href="https://fonts.gstatic.com">
+	<link rel="shortcut icon" href="{% static 'img/icons/icon-48x48.png' %}" />
+
+	<link rel="canonical" href="https://demo-basic.adminkit.io/pages-blank.html" />
+	
+
+	{% block css %}
+
+    {% endblock css %}
+
+	
+	<title>
+        {% block titulo %}
+
+        {% endblock titulo %}
+    </title>
+	
+	<link href="{% static 'css/app.css' %}" rel="stylesheet">
+</head>
+
+<body>
+	<div class="wrapper" >
+		<nav id="sidebar" class="sidebar js-sidebar">
+			<div class="sidebar-content js-simplebar">
+				<a class="sidebar-brand" href="{% url 'solicitudes:lista' %}">
+          			<span class="align-middle">IEEZ</span>
+        		</a>
+
+				<ul class="sidebar-nav">
+					<li class="sidebar-header">
+						Pages
+					</li>
+
+
+
+					
+              									<li class="sidebar-item">
+						<a class="sidebar-link"  href="{% url 'solicitudes:lista' %}">
+              				<i class="align-middle" data-feather="sliders"></i> <span class="align-middle">Solicitudes</span>
+              				
+            			</a>
+					</li>
+
+					{% if perms.auth.administrador_permiso or perms.usuario.manager_permiso %}
+					<li class="sidebar-item">
+						<a class="sidebar-link"  href="{% url 'productos:lista' %}">
+              				<i class="align-middle" data-feather="sliders"></i> <span class="align-middle">Productos</span>
+            			</a>
+					</li>
+
+					<li class="sidebar-item">
+						<a class="sidebar-link" href="{% url 'tipoproducto:lista' %}">
+              				<i class="align-middle" data-feather="user"></i> <span class="align-middle">Materiales</span>
+           				</a>
+					</li>
+					
+					<li class="sidebar-item">
+						<a class="sidebar-link" href="{% url 'usuario:lista' %}">
+              				<i class="align-middle" data-feather="log-in"></i> <span class="align-middle">Usuarios</span>
+            			</a>
+					</li>
+
+					<li class="sidebar-item">
+						<a class="sidebar-link" href="{% url 'proveedores:lista' %}">
+              				<i class="align-middle" data-feather="user-plus"></i> <span class="align-middle">Proveedores</span>
+            			</a>
+					</li>
+
+					<li class="sidebar-item">
+						<a class="sidebar-link" href="{% url 'departamentos:lista' %}">
+              				<i class="align-middle" data-feather="book"></i> <span class="align-middle">Departamentos</span>
+            			</a>
+					</li>
+					{% endif %}
+				</ul>
+
+
+				<div class="sidebar-cta">
+					
+				</div>
+			</div>
+		</nav>
+
+		<div class="main">
+			<nav class="navbar navbar-expand navbar-light navbar-bg">
+				<a class="sidebar-toggle js-sidebar-toggle">
+          <i class="hamburger align-self-center"></i>
+        </a>
+
+				<div class="navbar-collapse collapse">
+					<ul class="navbar-nav navbar-align">
+						
+						<li class="nav-item dropdown">
+							<a class="nav-icon dropdown-toggle d-inline-block d-sm-none" href="#" data-bs-toggle="dropdown">
+                <i class="align-middle" data-feather="settings"></i>
+              </a>
+
+							<a class="nav-link dropdown-toggle d-none d-sm-inline-block" href="#" data-bs-toggle="dropdown">
+                				<span class="text-dark">Opciones</span>
+              				</a>
+							<div class="dropdown-menu dropdown-menu-end">
+								
+								<a class="dropdown-item" href="{% url 'usuario:logout' %}">Cerrar Sesión</a>
+							</div>
+						</li>
+					</ul>
+				</div>
+			</nav>
+
+			<main class="content">
+				<div class="container-fluid p-0">
+
+					
+
+					<div class="row">
+						<div class="col-12">
+							<div class="card">
+								
+								<div class="card-body">
+									{% if messages %}
+									{% for message in messages %}
+									<div class="alert alert-{% if message.tags == 'error' %}danger{% else %}success{% endif %}" role="alert" style="padding:.75rem 1rem;margin-bottom:1rem;border-radius:.25rem;border:1px solid;{% if message.tags == 'error' %}color:#842029;background:#f8d7da;border-color:#f5c2c7{% else %}color:#0f5132;background:#d1e7dd;border-color:#badbcc{% endif %}">{{ message }}</div>
+									{% endfor %}
+									{% endif %}
+									{% block contenido %}
+
+    								{% endblock contenido %}
+								</div>
+							</div>
+						</div>
+					</div>
+
+				</div>
+			</main>
+
+			<footer class="footer">
+				<div class="container-fluid">
+				
+				</div>
+			</footer>
+		</div>
+	</div>
+
+
+	{% block js %}
+	<script src="{% static 'js/app.js' %}"></script>
+    {% endblock js %}
+
+</body>
+
+</html>
